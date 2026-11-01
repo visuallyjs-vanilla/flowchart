@@ -25,17 +25,17 @@ const inspectorTemplates = {
                     <div>Label</div>
                     <input type="text" vjs-att="${PROPERTY_LABEL}" vjs-focus/>
                 </div>
-                
+
                 <div class="vjs-inspector-section">
                     <div>Fill Color</div>
                     <vjs-color vjs-att="${PROPERTY_FILL}"/>
                 </div>
-                
+
                 <div class="vjs-inspector-section">
                     <div>Text Color</div>
                     <vjs-color vjs-att="${PROPERTY_COLOR}"/>
                 </div>
-                
+
                 <div class="vjs-inspector-section">
                     <div>Outline Color</div>
                     <vjs-color vjs-att="${PROPERTY_OUTLINE}"/>
@@ -48,7 +48,7 @@ const inspectorTemplates = {
                         </r-each>
                 </select>
             </div>
-                
+
             </div>`,
     [TMPL_EDGE_INSPECTOR] : `
             <div class="vjs-flowchart-inspector">
@@ -61,7 +61,7 @@ const inspectorTemplates = {
                     <vjs-edge-type vjs-att="${PROPERTY_LINE_STYLE}"/>
                 </div>
                 <div class="vjs-inspector-section">
-                    <div>Markers</div>                
+                    <div>Markers</div>
                     <vjs-edge-type vjs-att="${PROPERTY_MARKERS}"/>
                 </div>
                 <div class="vjs-inspector-section">
@@ -91,7 +91,7 @@ export class FlowchartInspector extends VanillaInspector {
             container,
             templateResolver:(obj:Base) => {
                 if (isNode(obj)) {
-                    return inspectorTemplates[TMPL_NODE_INSPECTOR]
+                    return obj.type === 'label' ? `<div class="vjs-flowchart-inspector"><label>Text<input type="text" vjs-att="text" vjs-focus/></label><label><input type="checkbox" vjs-att="scaled"/>Scaled</label><label>Background Color<vjs-color vjs-att="fill"/></label><label>Text Color<vjs-color vjs-att="color"/></label></div>` : inspectorTemplates[TMPL_NODE_INSPECTOR]
                 } else if (isEdge(obj)) {
                     return inspectorTemplates[TMPL_EDGE_INSPECTOR]
                 } else {

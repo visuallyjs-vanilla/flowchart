@@ -4,7 +4,7 @@ const options:DiagramOptions = {
     zoomToFit:true,
     edges:{
         avoidVertices:true,
-        propertyMappings:FlowchartBasicEdgeMappings(),
+        propertyMappings:FlowchartBasicEdgeMappings({lineThickness:true}),
         allowUnattached:true,
         connector:{
             type:CONNECTOR_TYPE_ORTHOGONAL,

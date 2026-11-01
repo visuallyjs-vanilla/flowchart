@@ -2,7 +2,7 @@ import './style.css'
 import {
     createDiagram,
     attachDiagramPalette,
-    ControlsComponent, ExportControlsComponent,
+    ControlsComponent, SvgExportComponent,
     type BrowserElement
 } from "@visuallyjs/browser-ui"
 
@@ -20,7 +20,7 @@ attachDiagramPalette(diagram, document.querySelector<HTMLDivElement>('.vjs-flowc
 
 // add controls and export controls components
 new ControlsComponent(document.querySelector<BrowserElement>(".vjs-flowchart-controls")!, diagram.$ui)
-new ExportControlsComponent(document.querySelector<BrowserElement>(".vjs-flowchart-export-controls")!, diagram.$ui)
+new SvgExportComponent(document.querySelector<BrowserElement>(".vjs-flowchart-export-controls")!, diagram.$ui,{imageOptions:{dimensions:[{width:3000},{width:1200},{width:800}]}})
 
 // load data
 diagram.load({url:"/dataset.json"})
